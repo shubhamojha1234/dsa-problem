@@ -1,0 +1,16 @@
+public class PrintSubsets {
+
+    public static void solve(String ip, String op) {
+        if (ip.length() == 0) {
+            System.out.print(op + " ");
+            return;
+        }
+
+        String op1 = op;
+        String op2 = op + ip.charAt(0);
+        String nextIp = ip.substring(1);
+
+        solve(nextIp, op1);
+        solve(nextIp, op2);
+    }
+}
