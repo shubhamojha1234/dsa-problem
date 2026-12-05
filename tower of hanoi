@@ -1,0 +1,13 @@
+public class TowerOfHanoi {
+
+    public static void solve(int s, int d, int h, int n) {
+        if (n == 1) {
+            System.out.println("moving plate " + n + " from " + s + " to " + d);
+            return;
+        }
+
+        solve(s, h, d, n - 1);
+        System.out.println("moving plate " + n + " from " + s + " to " + d);
+        solve(h, d, s, n - 1);
+    }
+}
