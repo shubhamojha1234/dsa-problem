@@ -1,0 +1,23 @@
+public class ReverseStack {
+
+    public static void insert(Stack<Integer> s, int ele) {
+        if (s.isEmpty()) {
+            s.push(ele);
+            return;
+        }
+
+        int temp = s.pop();
+        insert(s, ele);
+        s.push(temp);
+    }
+
+    public static void reverse(Stack<Integer> s) {
+        if (s.size() <= 1) {
+            return;
+        }
+
+        int temp = s.pop();
+        reverse(s);
+        insert(s, temp);
+    }
+}
